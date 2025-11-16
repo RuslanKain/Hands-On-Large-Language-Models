@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Browser LLM - Hands-On Large Language Models</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 Local Browser LLM</h1>
+            <p class="subtitle">Run Large Language Models directly in your browser - no server required!</p>
+        </header>
+
+        <div class="info-card">
+            <h3>ℹ️ About This Demo</h3>
+            <p>This application uses <strong>Transformers.js</strong> to run language models entirely in your browser using WebAssembly. Your data never leaves your device!</p>
+            <ul>
+                <li>✅ Fully local - no API keys needed</li>
+                <li>✅ Privacy-first - data stays on your device</li>
+                <li>✅ Works offline after initial model download</li>
+            </ul>
+        </div>
+
+        <div class="model-selector">
+            <label for="model-select">Select Model:</label>
+            <select id="model-select">
+                <option value="Xenova/gpt2">GPT-2 (Small, Fast)</option>
+                <option value="Xenova/distilgpt2">DistilGPT-2 (Smaller, Faster)</option>
+                <option value="Xenova/TinyLlama-1.1B-Chat-v1.0">TinyLlama Chat (Better Quality)</option>
+            </select>
+            <button id="load-model-btn" class="btn btn-primary">Load Model</button>
+        </div>
+
+        <div id="model-status" class="status-message"></div>
+        <div id="loading-progress" class="progress-container" style="display: none;">
+            <div class="progress-bar">
+                <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            <p id="progress-text" class="progress-text">Loading model...</p>
+        </div>
+
+        <div class="chat-container" id="chat-container" style="display: none;">
+            <div id="chat-history" class="chat-history"></div>
+            
+            <div class="input-container">
+                <textarea 
+                    id="user-input" 
+                    placeholder="Type your message here... (e.g., 'Tell me about artificial intelligence')"
+                    rows="3"
+                ></textarea>
+                <div class="controls">
+                    <div class="generation-params">
+                        <label>
+                            Max Length: <span id="max-length-value">100</span>
+                            <input type="range" id="max-length" min="20" max="500" value="100" step="10">
+                        </label>
+                        <label>
+                            Temperature: <span id="temperature-value">0.7</span>
+                            <input type="range" id="temperature" min="0.1" max="2.0" value="0.7" step="0.1">
+                        </label>
+                    </div>
+                    <button id="generate-btn" class="btn btn-success">Generate</button>
+                    <button id="clear-btn" class="btn btn-secondary">Clear Chat</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="examples-section">
+            <h3>💡 Try These Prompts:</h3>
+            <div class="examples">
+                <button class="example-btn">Explain quantum computing in simple terms</button>
+                <button class="example-btn">Write a short poem about nature</button>
+                <button class="example-btn">What are the benefits of machine learning?</button>
+                <button class="example-btn">Describe a futuristic city</button>
+            </div>
+        </div>
+
+        <footer>
+            <p>Powered by <a href="https://huggingface.co/docs/transformers.js" target="_blank">🤗 Transformers.js</a></p>
+            <p>Part of <a href="https://github.com/HandsOnLLM/Hands-On-Large-Language-Models" target="_blank">Hands-On Large Language Models</a></p>
+        </footer>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
