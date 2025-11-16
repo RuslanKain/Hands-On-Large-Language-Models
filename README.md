@@ -45,7 +45,19 @@ We advise to run all examples through Google Colab for the easiest setup. Google
 > [!TIP]
 > You can check the [setup](.setup/) folder for a quick-start guide to install all packages locally and you can check the [conda](.setup/conda/) folder for a complete guide on how to setup your environment, including conda and PyTorch installation.
 > Note that the depending on your OS, Python version, and dependencies your results might be slightly differ. However, they
-> should this be similar to the examples in the book. 
+> should this be similar to the examples in the book.
+
+## 🌐 Browser-Based LLM Demo
+
+Want to run an LLM directly in your browser? Check out our **[Browser LLM Demo](browser_llm/)** that runs completely locally using [Transformers.js](https://huggingface.co/docs/transformers.js)!
+
+**Features:**
+- ✅ No API keys or servers required
+- ✅ Privacy-first: all processing happens locally
+- ✅ Works offline after initial model download
+- ✅ Multiple models: GPT-2, DistilGPT-2, TinyLlama
+
+[**Try it now →**](browser_llm/) 
 
 
 ## Reviews
